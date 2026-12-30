@@ -4585,5 +4585,31 @@
    "The opening (STY_OP) and the first scene's messages (clicks), read from the .MSG files",
    "OK: each message in filler, half-width, broken between words, a long one over two lines; the names the program puts in in filler; the page mark"
   ]
+ ],
+ "doukyuusei": [
+  [
+   "The floppies laid out on the hard disk; the set-up menus (monitor, machine) and the start menu",
+   "OK: boots; the menus' items as full-width filler"
+  ],
+  [
+   "Name entry",
+   "OK: its prompt and buttons in half-width filler, the grid Japanese; the default name taken with the arrow keys and Enter. The bracket after the name (］, a message) must stay one character: longer filler ran out of the panel"
+  ],
+  [
+   "The opening monologue",
+   "OK: filler half-width, wrapped between words in the 48-column box, up to its four lines, a page a key, the hero's name in its place"
+  ],
+  [
+   "The first scene after it (the hero's room, the phone call)",
+   "OK: speakers' brackets and colours kept, filler wrapped and paged"
+  ],
+  [
+   "Scripts over the 57344-byte buffer with full filler (Y15, MADCIN, REIBAI, TIM_IN)",
+   "the --pseudo build cuts their filler to fit (reported per script); a real build over it is refused"
+  ],
+  [
+   "The town map, the action captions (見る・調べる, はなす and the others)",
+   "not yet seen"
+  ]
  ]
 }

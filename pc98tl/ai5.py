@@ -366,7 +366,9 @@ def subroutines(d, toks):
     """({number: [(condition, poke)]}, [(body start, end)]) of the
     subroutines a script defines (12 n, the block after it): their pokes,
     each with the (variable, value) its "if variable = value" block asks
-    for, or None."""
+    for, or None.  A definition inside another's body is not run by the
+    outer one, only put in force (see installs): with INSTALLS its pokes
+    are its own."""
     subs, bodies = {}, []
     for n, (kind, s, e, extra) in enumerate(toks):
         if kind == "op" and extra == 0x12 and n + 1 < len(toks) and toks[n + 1][0] == "struct":
@@ -385,12 +387,44 @@ def subroutines(d, toks):
                         conds.append((blk, _block_end(d, blk), c))
             subs[_number(d, s + 1)] = [
                 (next((c for a, b, c in conds if a <= t[1] < b), None), t[3])
-                for t in toks if t[0] == "poke" and start <= t[1] < end]
+                for t in toks if t[0] == "poke" and start <= t[1] < end
+                and not (INSTALLS and any(a <= t[1] < b for a, b in _inner(d, toks, n, end)))]
     return subs, bodies
 
 
+def _inner(d, toks, n, end):
+    """[(body start, end)] of the definitions inside the body (up to end)
+    of the definition at token n."""
+    out = []
+    for x in range(n + 1, len(toks) - 1):
+        if toks[x][1] >= end:
+            break
+        if toks[x][0] == "op" and toks[x][3] == 0x12 and toks[x + 1][0] == "struct":
+            out.append((toks[x + 1][1], _block_end(d, toks[x + 1][1])))
+    return out
+
+
+def installs(d, toks):
+    """{number: {number: pokes}} of the subroutines whose body defines
+    others: calling one puts its definitions in force (Doukyuusei's 17 and
+    18 pick between two sets of the subroutines 30-39)."""
+    out = {}
+    for n, (kind, s, _e, extra) in enumerate(toks):
+        if kind == "op" and extra == 0x12 and n + 1 < len(toks) and toks[n + 1][0] == "struct":
+            end = _block_end(d, toks[n + 1][1])
+            inner = [t for t in toks[n + 1:] if t[1] < end]
+            if any(t[0] == "op" and t[3] == 0x12 for t in inner):
+                out[_number(d, s + 1)] = subroutines(d, inner)[0]
+    return out
+
+
+# game.json "installs": a subroutine's body that defines others only puts them in force when it is
+# called (else their window pokes count as the outer one's, as the other games' builds have them)
+INSTALLS = False
 # subroutines the start script defines, in force in the scripts loaded after it ({number: pokes})
 SHARED = {}
+# the start script's subroutines that define others ({number: {number: pokes}}, see installs)
+SHARED_INSTALLS = {}
 
 
 def _width(poke):
@@ -411,6 +445,7 @@ def windows(d, toks):
     narrowest of them."""
     own, bodies = subroutines(d, toks)
     subs = {**SHARED, **own}
+    sets = {**SHARED_INSTALLS, **installs(d, toks)} if INSTALLS else {}
     state = {k: None for k in WINDOW + (FONT,)}
     state.update(zip(WINDOW, START_WINDOW or ()))
     saved, body_end = None, None
@@ -436,6 +471,7 @@ def windows(d, toks):
                 _apply(state, p)
         elif kind == "op" and extra == 0x13:
             pokes = subs.get(_number(d, s + 1), ())
+            subs.update(sets.get(_number(d, s + 1), {}))
             pick = {}
             for var in {c[0] for c, _p in pokes if c is not None}:
                 if var in assigned:
@@ -457,12 +493,15 @@ def set_shared(store):
     """SHARED from the start script of the game's scripts (a Scripts); and, where a script calls
     an address (Isaku's 2Ah), CALLED from the scripts loaded at a fixed address."""
     SHARED.clear()
+    SHARED_INSTALLS.clear()
     CALLED.clear()
     LIBRARIES.clear()
     for name, path in store.items:
         if name.split("/")[-1].upper() == "START.MES":
             d = store.read(path)
-            SHARED.update(subroutines(d, tokenize(d))[0])
+            toks = tokenize(d)
+            SHARED.update(subroutines(d, toks)[0])
+            SHARED_INSTALLS.update(installs(d, toks))
     if 0x2A in RAW_CALLS:
         from . import ai5_far
         libs = ai5_far.libraries(store)
@@ -574,10 +613,13 @@ INSERTS = {}
 
 
 def set_calls(cfg):
-    global NO_PAGES
+    global NO_PAGES, INSTALLS, GRID_ROW
     NO_PAGES = bool(cfg.get("no_pages"))
+    INSTALLS, GRID_ROW = bool(cfg.get("installs")), cfg.get("grid_row", 0)
     CALLS.clear()
     INSERTS.clear()
+    LABEL_WINDOWS.clear()
+    LABEL_WINDOWS.update(tuple(w) for w in cfg.get("label_windows", []))
     INSERTS.update({int(op, 16): cells for op, cells in cfg.get("inserts", {}).items()})
     for n, c in cfg.get("calls", {"26": {"cells": NAME_CELLS, "note": "the hero's name"}}).items():
         CALLS[int(n)] = (c.get("cells", 0), bool(c.get("page")))
@@ -781,15 +823,29 @@ def item_bytes(text, calls, dic):
     return out
 
 
+GRID_ROW = 0            # characters in the shortest row of a name entry's grid (game.json "grid_row")
+
+
 def is_grid(jp):
     """A row of the name entry's character grid (kana in groups set apart
     by full-width spaces): the entry picks characters by position, so the
-    grid stays Japanese."""
+    grid stays Japanese.  A row is long; a short word centred with spaces
+    (Doukyuusei's command captions) is not one."""
     body = jp.replace("\n", "")
-    return body.count("　") >= 3 and all("ぁ" <= c <= "ヶ" or c == "　" for c in body)
+    return len(body) >= GRID_ROW and body.count("　") >= 3 and all("ぁ" <= c <= "ヶ" or c == "　" for c in body)
 
 
 DEFAULT_WINDOW = (4, 312, 75, 376, 16)      # the message window at the bottom of the screen
+
+
+# windows whose text is a one-line caption, not a message (game.json "label_windows": [[left, top,
+# right, bottom]]): its English is cut to the Japanese one's room, never wrapped or paged
+LABEL_WINDOWS = set()
+
+
+def _kind(kind, w):
+    """A unit's kind, given the window it is drawn in."""
+    return "label" if kind == "msg" and w[:4] in LABEL_WINDOWS else kind
 
 
 def _win(w):
@@ -838,6 +894,7 @@ def rebuild(d, values, warn, ids, name):
     if not any(toks[k][1] in values for k, _j, _kind, _jp in us):
         return d
     win = windows(d, toks)
+    us = [(k, j, _kind(kind, win[k]), jp) for k, j, kind, jp in us]
     dic = _dict(d)
     # (game.json "no_pages": a script that never waits for a key (no 11) gets no new page)
     no_page = NO_PAGES and not any(t[0] == "op" and t[3] == 0x11 for t in toks)
@@ -926,12 +983,41 @@ def rebuild(d, values, warn, ids, name):
 
 def _install(cfg, src):
     """(the image to patch, its config): the game's own hard-disk image, or
-    its floppies laid out on one (cfg "hdd", see illusion_game)."""
-    if not cfg.get("hdd"):
+    its floppies laid out on one (cfg "hdd", see illusion_game); a hard-disk
+    image given for a game set up from floppies is taken as it is."""
+    if not cfg.get("hdd") or src.lower().endswith(".hdi"):
         from .disk import DiskImage
         return DiskImage(src), cfg
     from .illusion_game import _hdd_install
     return _hdd_install(cfg, src)
+
+
+class Floppies:
+    """The files of a game's ELFDOS floppies (src and cfg "hdd"'s "disks" beside it) to read as
+    a volume's, so that extracting needs no hard-disk image."""
+
+    def __init__(self, cfg, src):
+        self.data = {}
+        for disk in [src] + [os.path.join(os.path.dirname(src), n) for n in cfg["hdd"]["disks"]]:
+            if not elfdos.is_elfdos(elfdos.floppy(open(disk, "rb").read())):
+                raise SystemExit("%s: not one of the game's ELFDOS floppies" % disk)
+            for name, data in elfdos.files(disk):
+                self.data[cfg["game_dir"] + "/" + name] = data
+
+    def walk(self):
+        return [(p, None) for p in self.data]
+
+    def read(self, path):
+        return self.data[path]
+
+
+def _source(cfg, src):
+    """(the volume to extract from, its config)."""
+    if cfg.get("hdd") and not src.lower().endswith(".hdi") and \
+            elfdos.is_elfdos(elfdos.floppy(open(src, "rb").read())):
+        return Floppies(cfg, src), cfg
+    img, cfg2 = _install(cfg, src)
+    return img.volumes[0], cfg2
 
 
 # a script is loaded at DS:0000 and runs there; the engine's variables start at DS:E000h
@@ -1068,6 +1154,7 @@ def script_strings(vol, cfg, cfg2):
             if not jp.strip("　 \n") or is_grid(jp):
                 continue
             left, top, right, bottom, h = _win(win[k])
+            kind = _kind(kind, win[k])
             cellsn = _cells_jp(toks, k, j, d) if kind in ("item", "label") else max(8, right - left - 1)
             used = sorted({int(x) for x in re.findall(r"\{X(\d+)\}", jp)})
             note = "; ".join("{X%d}: %s (the script's subroutine %d)" % (x, notes.get(x) or "a subroutine call", x)
@@ -1080,8 +1167,7 @@ def run_extract(here, src):
     cfg = json.load(open(os.path.join(here, "game.json"), encoding="utf-8"))
     set_calls(cfg)
     set_engine(cfg)
-    img, cfg2 = _install(cfg, src)
-    vol = img.volumes[0]
+    vol, cfg2 = _source(cfg, src)
     merged, order = {}, []
     for kind, jp, ref, cellsn, note in script_strings(vol, cfg, cfg2):
         key = (kind, jp)

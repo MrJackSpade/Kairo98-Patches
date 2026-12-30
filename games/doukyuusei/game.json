@@ -1,0 +1,58 @@
+{
+ "title": "Doukyuusei",
+ "key": "elf.zip/Doukyuusei",
+ "image": "Doukyuusei\\Doukyuusei [FD] [Set 1]\\Doukusei_A.fdi",
+ "encoding": "ai5",
+ "version": "ai5",
+ "game_dir": "NANPA",
+ "default_window": [
+  15,
+  322,
+  64,
+  391
+ ],
+ "installs": true,
+ "grid_row": 16,
+ "label_windows": [
+  [
+   33,
+   295,
+   46,
+   311
+  ]
+ ],
+ "calls": {
+  "0": {
+   "cells": 8,
+   "note": "the hero's name"
+  }
+ },
+ "hdd": {
+  "base": "Doukyuusei\\Doukyuusei [HD]\\Doukyuusei.hdi",
+  "remove": [
+   "NANPA"
+  ],
+  "dir": "NANPA",
+  "disks": [
+   "Doukusei_B.fdi",
+   "Doukusei_C.fdi",
+   "Doukusei_D.fdi",
+   "Doukusei_E.fdi",
+   "Doukusei_F.fdi",
+   "Doukusei_G.fdi",
+   "Doukusei_H.fdi",
+   "Doukusei_I.fdi"
+  ],
+  "skip": [
+   "IPL.SYS",
+   "ELFDOS.SYS",
+   "DISKNO",
+   "STARTUP",
+   "MSDOS.DAT",
+   "LASTDISK"
+  ],
+  "run": [],
+  "replace": []
+ },
+ "boot_steps": "32:shot,1:enter,2:enter,2:enter,3:shot,0.4:down,0.4:down,0.4:down,0.4:down,0.4:down,0.4:down,0.4:down,0.4:down,0.4:right,0.4:right,0.5:enter,4:shot,2:enter,2:shot,2:enter,2:shot,2:enter,2:shot,2:enter,2:shot,2:enter,2:shot"
+}

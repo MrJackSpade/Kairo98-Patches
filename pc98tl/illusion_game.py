@@ -260,7 +260,7 @@ def _hdd_install(cfg, src):
         pre = (d + "/" if d else "") + (sub + "/" if sub else "")
         if sub:
             vol.mkdir(pre[:-1])
-        if elfdos.is_elfdos(open(disk, "rb").read()):
+        if elfdos.is_elfdos(elfdos.floppy(open(disk, "rb").read())):
             # (Elf's own file system: one folder of files)
             for name, data in elfdos.files(disk):
                 if name.upper() not in skip and name.upper() not in left:

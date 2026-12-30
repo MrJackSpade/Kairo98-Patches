@@ -3213,5 +3213,17 @@
    "https://alpharobo.neocities.org/: not listed",
    "GitHub search (title + translation): nothing"
   ]
+ },
+ "elf.zip/Doukyuusei": {
+  "checked": "2026-12-30",
+  "result": "clear",
+  "sources": [
+   "VNDB API 2026-12-30 (v185): no English release on any platform",
+   "https://baba-jpc.neocities.org/translations/translations: not listed",
+   "https://alpharobo.neocities.org/: not listed",
+   "GitHub search (title + translation): nothing",
+   "https://github.com/Comrade-Hee-Ho/Dokyusei-PC-98-English-Translation (an in-progress translation's script backup, no release): 404 on 2026-12-30",
+   "web search (title + English translation, PC-98): no PC-98 English translation or announcement found"
+  ]
  }
 }

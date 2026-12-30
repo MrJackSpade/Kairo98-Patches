@@ -579,5 +579,14 @@
   "remarks": [
    "Not reached in this test: the choices, the log, the CG and music modes and the endings, so they are not seen on screen."
   ]
+ },
+ "doukyuusei": {
+  "not_handled": [
+   "`AI5.EXE`'s one message (put disk A in drive 1) and `INSTALL.EXE`'s: the hard-disk game shows neither.",
+   "The default name `たくろう`, in the saved state `FLAG0`: the player can enter another."
+  ],
+  "remarks": [
+   "Extracting needs the nine floppies only (`.fdi` or `.hdm`, disks B-I beside disk A under the names in `game.json`); patching also needs the base hard-disk image. The hard-disk release's `.hdi` is taken by both scripts too: its 291 scripts are the same, byte for byte."
+  ]
  }
 }

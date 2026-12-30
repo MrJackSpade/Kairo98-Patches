@@ -16,6 +16,19 @@ TRACK = 0x2000
 DIR = 80 * TRACK
 
 
+FLOPPY = 1232 * 1024
+
+
+def floppy(data):
+    """A floppy image's sectors: an .fdi's (Anex86) without its header, whose
+    words are 0, the type, the header's size and the data's; others as they are."""
+    if len(data) > 32:
+        zero, _type, header, size = struct.unpack_from("<4I", data, 0)
+        if zero == 0 and size == FLOPPY and header + size == len(data):
+            return data[header:]
+    return data
+
+
 def _entry(raw, k):
     e = raw[DIR + 24 * k:DIR + 24 * k + 24]
     name = e[:13].split(bytes(1))[0]
@@ -66,5 +79,5 @@ def read(raw, start, size):
 
 def files(path):
     """[(name, bytes)] of an ELFDOS floppy image (a plain sector dump)."""
-    raw = open(path, "rb").read()
+    raw = floppy(open(path, "rb").read())
     return [(n, read(raw, s, z)) for n, (s, z) in entries(raw).items()]

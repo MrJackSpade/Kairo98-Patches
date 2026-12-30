@@ -859,9 +859,10 @@ def ai5_notes(name, cfg, doc, adult, clear, tests, extra):
                 len(files), ext), "",
             ("The floppies use Elf's own file system (ELFDOS, `pc98tl/elfdos.py`) and have no room for a "
              "longer script, so the patch lays the game out on a DOS hard-disk image the way its own "
-             "hard-disk installer does: every disk's files in `%s/`, started with `%s`.  The base image is "
+             "hard-disk installer does: every disk's files in `%s/`, started %s.  The base image is "
              "the collection's `%s` with its own game removed." % (
-                 h["dir"], " / ".join(h["run"][2:]), h["base"].replace("\\", "/")) if h else
+                 h["dir"], "with `%s`" % " / ".join(h["run"][2:]) if h["run"] else
+                 "by the base image's own `AUTOEXEC.BAT`", h["base"].replace("\\", "/")) if h else
              ("The patch works on the game's hard-disk release (the game in `%s/`)." if cfg.get("version") == "isaku"
               else "The patch works on the game's hard-disk release (the game in `%s/`), which has room for a "
               "longer script.") % cfg["game_dir"]) + (

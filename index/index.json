@@ -74159,7 +74159,13 @@
    ],
    "patches": [
     {
-     "label": "Comrade-Hee-Ho/Dokyusei-PC-98-English-Translation (script backup of an in-progress translation; no release)",
+     "label": "This repo: games/doukyuusei (extractor and patcher working, not translated yet)",
+     "url": "../games/doukyuusei/notes.md",
+     "source": "this repo",
+     "wip": true
+    },
+    {
+     "label": "Comrade-Hee-Ho/Dokyusei-PC-98-English-Translation (script backup of an in-progress translation; no release; repository gone on 2026-12-30)",
      "url": "https://github.com/Comrade-Hee-Ho/Dokyusei-PC-98-English-Translation",
      "source": "GitHub",
      "wip": true
@@ -74172,7 +74178,7 @@
    "in_progress": true,
    "announced": [],
    "skip": false,
-   "status": "in progress elsewhere"
+   "status": "machine translation (this repo)"
   },
   {
    "key": "elf.zip/Doukyuusei 2",
