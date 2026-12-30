@@ -31,5 +31,11 @@
    "note": "a guide's name (083.MES's subroutine, its own text a string of its own)"
   }
  },
- "boot_steps": "40:shot,3:enter,3:shot,3:right,3:shot"
+ "boot_steps": "40:shot,3:enter,3:shot,3:right,3:shot",
+ "default_window": [
+  2,
+  316,
+  76,
+  395
+ ]
 }

@@ -45,3 +45,5 @@ Translation and the content classification (♥) are done by the translation mod
 | Gameplay past the opening scenes, save/load, endings | not yet seen |
 
 Silky's runs Elf's AI5 engine as SIL.EXE; its scripts and pictures are in the data archives SILK0.DAT-SILK4.DAT (`pc98tl/silkdat.py`: a chained-XOR directory, the members stored as they are), which the patch lays out anew with the rebuilt scripts.
+
+Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name.

@@ -8013,7 +8013,7 @@
    "refs": [
     "A/S100.M:08fc"
    ],
-   "max_cells": 70
+   "max_cells": 54
   },
   {
    "id": "m00624",
@@ -8023,7 +8023,7 @@
    "refs": [
     "A/S100.M:091a"
    ],
-   "max_cells": 70
+   "max_cells": 54
   },
   {
    "id": "m00625",
@@ -8033,7 +8033,7 @@
    "refs": [
     "A/S100.M:0933"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -8951,7 +8951,7 @@
    "refs": [
     "A/S121.M:08f5"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -8962,7 +8962,7 @@
    "refs": [
     "A/S121.M:09ea"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -9299,7 +9299,7 @@
    "refs": [
     "A/S131.M:0976"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -11527,7 +11527,7 @@
    "refs": [
     "A/S151.M:0a56"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -11538,7 +11538,7 @@
    "refs": [
     "A/S151.M:0c59"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -13705,7 +13705,7 @@
    "refs": [
     "A/S161.M:09fa"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -13716,7 +13716,7 @@
    "refs": [
     "A/S161.M:0a2b"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -13727,7 +13727,7 @@
    "refs": [
     "A/S161.M:0a78"
    ],
-   "max_cells": 70
+   "max_cells": 54
   },
   {
    "id": "m01072",
@@ -13737,7 +13737,7 @@
    "refs": [
     "A/S161.M:0a83"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -13748,7 +13748,7 @@
    "refs": [
     "A/S161.M:0aa8"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -13759,7 +13759,7 @@
    "refs": [
     "A/S161.M:0b61"
    ],
-   "max_cells": 70
+   "max_cells": 54
   },
   {
    "id": "i00210",
@@ -15052,7 +15052,7 @@
    "refs": [
     "A/S1END2.M:091e"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -15063,7 +15063,7 @@
    "refs": [
     "A/S1OVER.M:090f"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -15074,7 +15074,7 @@
    "refs": [
     "A/S1OVER.M:0a47"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -15085,7 +15085,7 @@
    "refs": [
     "A/S1OVER.M:0bad"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -15096,7 +15096,7 @@
    "refs": [
     "A/S1OVER.M:0c71"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -15107,7 +15107,7 @@
    "refs": [
     "A/S1OVER.M:0d45"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -15118,7 +15118,7 @@
    "refs": [
     "A/S1OVER.M:0dd8"
    ],
-   "max_cells": 70
+   "max_cells": 54
   },
   {
    "id": "m01186",
@@ -15128,7 +15128,7 @@
    "refs": [
     "A/S1OVER.M:0e54"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -15867,7 +15867,7 @@
    "refs": [
     "B/S205.M:0952"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -15878,7 +15878,7 @@
    "refs": [
     "B/S205.M:0a77"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -15889,7 +15889,7 @@
    "refs": [
     "B/S205.M:0b9a"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -15900,7 +15900,7 @@
    "refs": [
     "B/S205.M:0beb"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -17027,7 +17027,7 @@
    "refs": [
     "B/S201.M:099e"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -17038,7 +17038,7 @@
    "refs": [
     "B/S201.M:0a3a"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -17502,7 +17502,7 @@
    "refs": [
     "B/S202.M:0947"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -17858,7 +17858,7 @@
    "refs": [
     "B/S203.M:093c"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -18463,7 +18463,7 @@
    "refs": [
     "B/S206.M:092d"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -19026,7 +19026,7 @@
    "refs": [
     "B/S208.M:0978"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -19464,7 +19464,7 @@
    "refs": [
     "B/S210.M:0946"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -20661,7 +20661,7 @@
    "refs": [
     "B/S213.M:091a"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -20672,7 +20672,7 @@
    "refs": [
     "B/S213.M:09ac"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -20683,7 +20683,7 @@
    "refs": [
     "B/S213.M:0a28"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -20694,7 +20694,7 @@
    "refs": [
     "B/S213.M:0b21"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -20705,7 +20705,7 @@
    "refs": [
     "B/S213.M:0d66"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -20716,7 +20716,7 @@
    "refs": [
     "B/S213.M:0eed"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -24379,7 +24379,7 @@
    "refs": [
     "C/C301.M:0944"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -25180,7 +25180,7 @@
    "refs": [
     "C/C303.M:094a"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -25512,7 +25512,7 @@
    "refs": [
     "C/C304.M:092b"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -25715,7 +25715,7 @@
    "refs": [
     "C/C305.M:0935"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -25999,7 +25999,7 @@
    "refs": [
     "C/C306.M:0929"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -26245,7 +26245,7 @@
    "refs": [
     "C/C307.M:0917"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -27152,7 +27152,7 @@
    "refs": [
     "C/C309.M:08bf"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -27163,7 +27163,7 @@
    "refs": [
     "C/C310.M:0932"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -27174,7 +27174,7 @@
    "refs": [
     "C/C310.M:09dc"
    ],
-   "max_cells": 70
+   "max_cells": 54
   },
   {
    "id": "i00313",
@@ -27348,7 +27348,7 @@
    "refs": [
     "C/C311.M:092f"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -27842,7 +27842,7 @@
    "refs": [
     "C/C313.M:0925"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -28425,7 +28425,7 @@
    "refs": [
     "C/C315.M:08e1"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -37993,7 +37993,7 @@
    "refs": [
     "D/S401.M:08ca"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -38205,7 +38205,7 @@
    "refs": [
     "D/S402.M:091d"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -38431,7 +38431,7 @@
    "refs": [
     "D/S403.M:0938"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -38611,7 +38611,7 @@
    "refs": [
     "D/S404.M:0903"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -39980,7 +39980,7 @@
    "refs": [
     "D/S408.M:0903"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -41053,7 +41053,7 @@
    "refs": [
     "D/S411.M:091f"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {
@@ -41775,7 +41775,7 @@
    "refs": [
     "D/S413.M:0951"
    ],
-   "max_cells": 70,
+   "max_cells": 54,
    "note": "{X7}: a key wait and a new page (the script's subroutine 7)"
   },
   {

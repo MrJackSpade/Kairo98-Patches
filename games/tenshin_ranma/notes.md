@@ -18,9 +18,9 @@ The patch works on the game's hard-disk release (the game in `TEN/`), which has 
 
 ## Script
 
-6298 strings: 105 menu items, 22 labels, 6066 messages, 105 names in data tables.
+6300 strings: 105 menu items, 24 labels, 6066 messages, 105 names in data tables.
 
-Translation and the content classification (♥) are done by the translation model; 0 of 6298 strings have English so far.
+Translation and the content classification (♥) are done by the translation model; 0 of 6300 strings have English so far.
 
 ## Limits
 

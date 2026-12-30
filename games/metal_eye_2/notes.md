@@ -18,9 +18,9 @@ The patch works on the game's hard-disk release (the game in `METAL2/`), which h
 
 ## Script
 
-3899 strings: 246 menu items, 37 labels, 3616 messages.
+3903 strings: 246 menu items, 41 labels, 3616 messages.
 
-Translation and the content classification (♥) are done by the translation model; 0 of 3899 strings have English so far.
+Translation and the content classification (♥) are done by the translation model; 0 of 3903 strings have English so far.
 
 ## Limits
 
@@ -44,3 +44,5 @@ Translation and the content classification (♥) are done by the translation mod
 | The prologue (the floating city) | OK: filler wrapped across the bottom text window, pages waiting for a key |
 | Status screens, battles, the Special Disk (separate floppies, not in the hard-disk release), endings | not yet seen |
 | Gameplay past the opening scenes, save/load, endings | not yet seen |
+
+Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name.

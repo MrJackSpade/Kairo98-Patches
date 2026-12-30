@@ -45,3 +45,5 @@ Translation and the content classification (♥) are done by the translation mod
 | Gameplay past the opening scenes, save/load, endings | not yet seen |
 
 Silky's runs Elf's AI5 engine as SIL.EXE; Crescent's scripts are loose .M files in CRE/A-CRE/D (one folder a floppy), named by that path in the refs (game.json script_ext).
+
+Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name.

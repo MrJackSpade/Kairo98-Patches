@@ -5,5 +5,12 @@
  "encoding": "ai5",
  "version": "ai5",
  "game_dir": "METAL2",
- "boot_steps": "40:shot,3:enter,2:shot,3:enter,2:shot,3:enter,2:shot,3:enter,2:shot,3:enter,2:shot,4:down,2:down,2:down,2:down,2:down,2:down,2:down,2:down,2:down,2:shot,2:enter,8:shot,3:enter,3:shot,3:enter,3:shot,3:enter,3:shot,3:enter,3:shot,3:enter,3:shot"
+ "boot_steps": "40:shot,3:enter,2:shot,3:enter,2:shot,3:enter,2:shot,3:enter,2:shot,3:enter,2:shot,4:down,2:down,2:down,2:down,2:down,2:down,2:down,2:down,2:down,2:shot,2:enter,8:shot,3:enter,3:shot,3:enter,3:shot,3:enter,3:shot,3:enter,3:shot,3:enter,3:shot",
+ "default_window": [
+  13,
+  328,
+  66,
+  385,
+  18
+ ]
 }

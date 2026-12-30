@@ -18,9 +18,9 @@ The patch works on the game's hard-disk release (the game in `ISAKU/`).  The scr
 
 ## Script
 
-15278 strings: 511 menu items, 14767 messages.
+15284 strings: 517 menu items, 14767 messages.
 
-Translation and the content classification (♥) are done by the translation model; 0 of 15278 strings have English so far.
+Translation and the content classification (♥) are done by the translation model; 0 of 15284 strings have English so far.
 
 ## Limits
 

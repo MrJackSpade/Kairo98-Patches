@@ -45,3 +45,5 @@ Translation and the content classification (♥) are done by the translation mod
 | Script buffer | A script runs at DS:0000 before the engine's variables at DS:A000h (40960 bytes; read off the running engine) |
 | Menus, the later chapters, the staff roll | not yet seen |
 | Gameplay past the opening scenes, save/load, endings | not yet seen |
+
+Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name.

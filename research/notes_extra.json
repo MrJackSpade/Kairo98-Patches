@@ -124,7 +124,8 @@
  },
  "doukyuusei_2": {
   "remarks": [
-   "Script room: in these scripts the English (with its commands) has fewer than three bytes for each Japanese character, so their English must be kept short (bytes for English / Japanese characters): `17.mes` 25419 / 17354; `27.mes` 25029 / 16595; `14.mes` 25503 / 15815; `15.mes` 27286 / 16268; `30.mes` 27066 / 15378; `39.mes` 25406 / 14291; `16a.mes` 23921 / 12915; `42.mes` 28230 / 15057; `41.mes` 25307 / 13292; `01.mes` 28598 / 14886; `26.mes` 27184 / 13514; `22.mes` 30917 / 15196; `21.mes` 29086 / 13196; `36.mes` 30258 / 13111; `43.mes` 31126 / 13468; `25.mes` 39443 / 16099; `SPECIAL.DAT/hint.mes` 49002 / 19738; `38.mes` 28762 / 11545; `31.mes` 31897 / 11756; `02.mes` 30631 / 11224; `40.mes` 33932 / 12069; `37.mes` 32798 / 11087; `39_sub.mes` 35471 / 11940; `62b.mes` 35715 / 11951."
+   "Script room: in these scripts the English (with its commands) has fewer than three bytes for each Japanese character, so their English must be kept short (bytes for English / Japanese characters): `17.mes` 25419 / 17354; `27.mes` 25029 / 16595; `14.mes` 25503 / 15815; `15.mes` 27286 / 16268; `30.mes` 27066 / 15378; `39.mes` 25406 / 14291; `16a.mes` 23921 / 12915; `42.mes` 28230 / 15057; `41.mes` 25307 / 13292; `01.mes` 28598 / 14886; `26.mes` 27184 / 13514; `22.mes` 30917 / 15196; `21.mes` 29086 / 13196; `36.mes` 30258 / 13111; `43.mes` 31126 / 13468; `25.mes` 39443 / 16099; `SPECIAL.DAT/hint.mes` 49002 / 19738; `38.mes` 28762 / 11545; `31.mes` 31897 / 11756; `02.mes` 30631 / 11224; `40.mes` 33932 / 12069; `37.mes` 32798 / 11087; `39_sub.mes` 35471 / 11940; `62b.mes` 35715 / 11951.",
+   "Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name."
   ]
  },
  "doki_doki_shutter_chance": {
@@ -147,12 +148,14 @@
   "remarks": [
    "Subroutines 7 and 8 print the hero's family and given name from the name entry (its kana grid stays Japanese; the defaults はつしば and りゅうすけ are poked by OPEN.MES); the patcher keeps 12 cells for each.  Subroutine 9 prints an ellipsis (three ・) in Japanese; 6 cells.  Subroutines 18, 21 and 22 (083.MES) print an island's, a place's and a guide's name, their text strings of their own; 16 cells each.",
    "The speaker tags (【...】) are subroutine bodies the script defines in a table (12 n, the text), which the driver treats as menu items: full-width letters within the Japanese tag's width.",
-   "The boot test stops at the first menu: np21w passes no key or mouse input that picks an item, in the original game too (AUTOEXEC.BAT loads Elf's ELF.COM, and START.MES the mouse cursor MOUSE.DAT)."
+   "The boot test stops at the first menu: np21w passes no key or mouse input that picks an item, in the original game too (AUTOEXEC.BAT loads Elf's ELF.COM, and START.MES the mouse cursor MOUSE.DAT).",
+   "Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name."
   ]
  },
  "nonomura_byouin_no_hitobito": {
   "remarks": [
-   "Silky's runs Elf's AI5 engine as SIL.EXE; its scripts and pictures are in the data archives SILK0.DAT-SILK4.DAT (`pc98tl/silkdat.py`: a chained-XOR directory, the members stored as they are), which the patch lays out anew with the rebuilt scripts."
+   "Silky's runs Elf's AI5 engine as SIL.EXE; its scripts and pictures are in the data archives SILK0.DAT-SILK4.DAT (`pc98tl/silkdat.py`: a chained-XOR directory, the members stored as they are), which the patch lays out anew with the rebuilt scripts.",
+   "Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name."
   ]
  },
  "kawarazakike_no_ichizoku": {
@@ -182,7 +185,8 @@
  },
  "jack": {
   "remarks": [
-   "Silky's runs Elf's AI5 engine as SIL.EXE; its scripts and pictures are in the DISK_ archives (an XOR-encrypted directory) DISK_A-DISK_E (`pc98tl/silkdat.py`), which the patch lays out anew with the rebuilt scripts. This later SIL.EXE codes text differently from Elf's AI5: dictionary characters from D0h, and C0h-CFh two-byte characters too (game.json version sil2)."
+   "Silky's runs Elf's AI5 engine as SIL.EXE; its scripts and pictures are in the DISK_ archives (an XOR-encrypted directory) DISK_A-DISK_E (`pc98tl/silkdat.py`), which the patch lays out anew with the rebuilt scripts. This later SIL.EXE codes text differently from Elf's AI5: dictionary characters from D0h, and C0h-CFh two-byte characters too (game.json version sil2).",
+   "Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name."
   ]
  },
  "valentine_kiss_2": {
@@ -201,7 +205,8 @@
  },
  "crescent": {
   "remarks": [
-   "Silky's runs Elf's AI5 engine as SIL.EXE; Crescent's scripts are loose .M files in CRE/A-CRE/D (one folder a floppy), named by that path in the refs (game.json script_ext)."
+   "Silky's runs Elf's AI5 engine as SIL.EXE; Crescent's scripts are loose .M files in CRE/A-CRE/D (one folder a floppy), named by that path in the refs (game.json script_ext).",
+   "Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name."
   ]
  },
  "dor_part_2": {
@@ -350,6 +355,9 @@
  "premium": {
   "not_handled": [
    "PRE.EXE's prompts to put a floppy in a drive: the floppy release's only, never shown by the hard-disk release the patch works on."
+  ],
+  "remarks": [
+   "Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name."
   ]
  },
  "pp_disk_no_03": {
@@ -587,6 +595,16 @@
   ],
   "remarks": [
    "Extracting needs the nine floppies only (`.fdi` or `.hdm`, disks B-I beside disk A under the names in `game.json`); patching also needs the base hard-disk image. The hard-disk release's `.hdi` is taken by both scripts too: its 291 scripts are the same, byte for byte."
+  ]
+ },
+ "el_hazard": {
+  "remarks": [
+   "Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name."
+  ]
+ },
+ "metal_eye_2": {
+  "remarks": [
+   "Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name."
   ]
  }
 }

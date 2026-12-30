@@ -281,7 +281,7 @@
     "TCAMP.MES:0b9f",
     "START.MES:24dc"
    ],
-   "max_cells": 12
+   "max_cells": 68
   },
   {
    "id": "m00002",
@@ -292,7 +292,7 @@
     "TCAMP.MES:0bb1",
     "START.MES:24f1"
    ],
-   "max_cells": 12
+   "max_cells": 68
   },
   {
    "id": "m00003",
@@ -303,7 +303,7 @@
     "TCAMP.MES:0bc5",
     "START.MES:250a"
    ],
-   "max_cells": 12
+   "max_cells": 68
   },
   {
    "id": "m00004",
@@ -314,7 +314,7 @@
     "TCAMP.MES:0bd9",
     "START.MES:2523"
    ],
-   "max_cells": 12
+   "max_cells": 68
   },
   {
    "id": "m00005",
@@ -325,7 +325,7 @@
     "TCAMP.MES:0bed",
     "START.MES:253c"
    ],
-   "max_cells": 12
+   "max_cells": 68
   },
   {
    "id": "i00020",
@@ -496,6 +496,16 @@
   {
    "id": "l00004",
    "kind": "label",
+   "jp": "パン　　　　　",
+   "en": "",
+   "refs": [
+    "TCAMP.MES:2214"
+   ],
+   "max_cells": 14
+  },
+  {
+   "id": "l00005",
+   "kind": "label",
    "jp": "体力回復薬１　",
    "en": "",
    "refs": [
@@ -504,7 +514,7 @@
    "max_cells": 14
   },
   {
-   "id": "l00005",
+   "id": "l00006",
    "kind": "label",
    "jp": "体力回復薬２　",
    "en": "",
@@ -514,7 +524,7 @@
    "max_cells": 14
   },
   {
-   "id": "l00006",
+   "id": "l00007",
    "kind": "label",
    "jp": "体力回復薬３　",
    "en": "",
@@ -524,7 +534,17 @@
    "max_cells": 14
   },
   {
-   "id": "l00007",
+   "id": "l00008",
+   "kind": "label",
+   "jp": "ワイン　　　　",
+   "en": "",
+   "refs": [
+    "TCAMP.MES:23be"
+   ],
+   "max_cells": 14
+  },
+  {
+   "id": "l00009",
    "kind": "label",
    "jp": "水草　　　　　",
    "en": "",
@@ -534,7 +554,7 @@
    "max_cells": 14
   },
   {
-   "id": "l00008",
+   "id": "l00010",
    "kind": "label",
    "jp": "人魚の玉　　　",
    "en": "",
@@ -544,7 +564,7 @@
    "max_cells": 14
   },
   {
-   "id": "l00009",
+   "id": "l00011",
    "kind": "label",
    "jp": "天使の鍵　　　",
    "en": "",
@@ -554,7 +574,7 @@
    "max_cells": 14
   },
   {
-   "id": "l00010",
+   "id": "l00012",
    "kind": "label",
    "jp": "星水　　　　　",
    "en": "",
@@ -564,7 +584,7 @@
    "max_cells": 14
   },
   {
-   "id": "l00011",
+   "id": "l00013",
    "kind": "label",
    "jp": "子供の玉　　　",
    "en": "",
@@ -574,7 +594,7 @@
    "max_cells": 14
   },
   {
-   "id": "l00012",
+   "id": "l00014",
    "kind": "label",
    "jp": "屋敷の鍵　　　",
    "en": "",
@@ -584,7 +604,7 @@
    "max_cells": 14
   },
   {
-   "id": "l00013",
+   "id": "l00015",
    "kind": "label",
    "jp": "緑の宝玉　　　",
    "en": "",
@@ -594,7 +614,7 @@
    "max_cells": 14
   },
   {
-   "id": "l00014",
+   "id": "l00016",
    "kind": "label",
    "jp": "青の宝玉　　　",
    "en": "",
@@ -604,7 +624,7 @@
    "max_cells": 14
   },
   {
-   "id": "l00015",
+   "id": "l00017",
    "kind": "label",
    "jp": "赤の宝玉　　　",
    "en": "",
@@ -614,7 +634,7 @@
    "max_cells": 14
   },
   {
-   "id": "l00016",
+   "id": "l00018",
    "kind": "label",
    "jp": "黄の宝玉　　　",
    "en": "",
@@ -36331,7 +36351,7 @@
    "max_cells": 8
   },
   {
-   "id": "l00017",
+   "id": "l00019",
    "kind": "label",
    "jp": "主人公の名前を入力してください",
    "en": "",
@@ -36341,7 +36361,7 @@
    "max_cells": 30
   },
   {
-   "id": "l00018",
+   "id": "l00020",
    "kind": "label",
    "jp": "名前：［",
    "en": "",
@@ -36354,7 +36374,7 @@
    "max_cells": 8
   },
   {
-   "id": "l00019",
+   "id": "l00021",
    "kind": "label",
    "jp": "　もどる　",
    "en": "",
@@ -36364,7 +36384,7 @@
    "max_cells": 10
   },
   {
-   "id": "l00020",
+   "id": "l00022",
    "kind": "label",
    "jp": "　おわり　",
    "en": "",
@@ -36374,7 +36394,7 @@
    "max_cells": 10
   },
   {
-   "id": "l00021",
+   "id": "l00023",
    "kind": "label",
    "jp": "主人公（{X16}）の名前を変更してください",
    "en": "",
@@ -36385,7 +36405,7 @@
    "note": "{X16}: a party member's name (Takami) (the script's subroutine 16)"
   },
   {
-   "id": "l00022",
+   "id": "l00024",
    "kind": "label",
    "jp": "主人公（{X17}）の名前を変更してください",
    "en": "",

@@ -43,3 +43,5 @@ Translation and the content classification (♥) are done by the translation mod
 | Boot from the hard disk (PRE.EXE, start.m) | OK: the logo with its menu's filler items |
 | The first messages (the window at the bottom) | OK: the filler wrapped between words, paged with a key, page after page |
 | Gameplay past the opening scenes, save/load, endings | not yet seen |
+
+Text windows: a subroutine that only defines others is not taken to set a window itself, and a script with no window of its own is laid out for the one the scripts that load it leave in force (game.json `default_window`), read by following every load by name.

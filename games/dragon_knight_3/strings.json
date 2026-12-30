@@ -917,7 +917,7 @@
    "refs": [
     "CAMP.MES:2dcc"
    ],
-   "max_cells": 10
+   "max_cells": 70
   },
   {
    "id": "m00053",
@@ -927,7 +927,7 @@
    "refs": [
     "CAMP.MES:2de2"
    ],
-   "max_cells": 10
+   "max_cells": 70
   },
   {
    "id": "m00054",
@@ -937,7 +937,7 @@
    "refs": [
     "CAMP.MES:2df8"
    ],
-   "max_cells": 10
+   "max_cells": 70
   },
   {
    "id": "i00029",
@@ -1874,7 +1874,7 @@
    "refs": [
     "CAMP.MES:43c7"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "m00057",
@@ -1884,7 +1884,7 @@
    "refs": [
     "CAMP.MES:43de"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "m00058",
@@ -1894,7 +1894,7 @@
    "refs": [
     "CAMP.MES:43f4"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "m00059",
@@ -34365,7 +34365,7 @@
     "MACHI7.MES:1f38",
     "MACHI7.MES:210a"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "m03047",
@@ -34376,7 +34376,7 @@
     "MACHI7.MES:1f85",
     "MACHI7.MES:2151"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "m03048",
@@ -34387,7 +34387,7 @@
     "MACHI7.MES:1fa5",
     "MACHI7.MES:2171"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "m03049",
@@ -35202,7 +35202,7 @@
     "MACHI7.MES:34f9",
     "MACHI7.MES:3692"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "m03129",
@@ -35213,7 +35213,7 @@
     "MACHI7.MES:3524",
     "MACHI7.MES:36bd"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "m03130",
@@ -35224,7 +35224,7 @@
     "MACHI7.MES:3586",
     "MACHI7.MES:371f"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "m03131",
@@ -35236,7 +35236,7 @@
     "MACHI7.MES:378e",
     "MACHI7.MES:38da"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "i00236",
@@ -35298,7 +35298,7 @@
    "refs": [
     "MACHI7.MES:387e"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "m03137",
@@ -35308,7 +35308,7 @@
    "refs": [
     "MACHI7.MES:38a5"
    ],
-   "max_cells": 10
+   "max_cells": 40
   },
   {
    "id": "m03138",

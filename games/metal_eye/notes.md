@@ -18,9 +18,9 @@ The patch works on the game's hard-disk release (the game in `METAL/`), which ha
 
 ## Script
 
-2234 strings: 213 menu items, 12 labels, 2009 messages.
+2236 strings: 213 menu items, 12 labels, 2011 messages.
 
-Translation and the content classification (♥) are done by the translation model; 0 of 2234 strings have English so far.
+Translation and the content classification (♥) are done by the translation model; 0 of 2236 strings have English so far.
 
 ## Limits
 

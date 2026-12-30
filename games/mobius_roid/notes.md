@@ -18,9 +18,9 @@ The patch works on the game's hard-disk release (the game in `MOBIUS/`), which h
 
 ## Script
 
-13045 strings: 209 menu items, 12836 messages.
+13046 strings: 210 menu items, 12836 messages.
 
-Translation and the content classification (♥) are done by the translation model; 0 of 13045 strings have English so far.
+Translation and the content classification (♥) are done by the translation model; 0 of 13046 strings have English so far.
 
 ## Limits
 

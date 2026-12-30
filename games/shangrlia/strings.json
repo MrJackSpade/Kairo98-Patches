@@ -7435,7 +7435,7 @@
     "MAIN.MES:1796",
     "MAIN.MES:188e"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00617",
@@ -7454,7 +7454,7 @@
     "MAIN.MES:17e1",
     "MAIN.MES:18d8"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00618",
@@ -7473,7 +7473,7 @@
     "MAIN.MES:182a",
     "MAIN.MES:1920"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00619",
@@ -7492,7 +7492,7 @@
     "MAIN.MES:1845",
     "MAIN.MES:193b"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00620",
@@ -7502,7 +7502,7 @@
    "refs": [
     "MAIN.MES:195d"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00621",
@@ -7512,7 +7512,7 @@
    "refs": [
     "MAIN.MES:197a"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00622",
@@ -7522,7 +7522,7 @@
    "refs": [
     "MAIN.MES:19a6"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00623",
@@ -7532,7 +7532,7 @@
    "refs": [
     "MAIN.MES:19e7"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00624",
@@ -7542,7 +7542,7 @@
    "refs": [
     "MAIN.MES:1a03"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00625",
@@ -7552,7 +7552,7 @@
    "refs": [
     "MAIN.MES:1a33"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00626",
@@ -7562,7 +7562,7 @@
    "refs": [
     "MAIN.MES:1a55"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00627",
@@ -7572,7 +7572,7 @@
    "refs": [
     "MAIN.MES:1a73"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00628",
@@ -7582,7 +7582,7 @@
    "refs": [
     "MAIN.MES:1a90"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00629",
@@ -7592,7 +7592,7 @@
    "refs": [
     "MAIN.MES:1abf"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00630",
@@ -7602,7 +7602,7 @@
    "refs": [
     "MAIN.MES:1af3"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00631",
@@ -7612,7 +7612,7 @@
    "refs": [
     "MAIN.MES:1b33"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "i00072",
@@ -7632,7 +7632,7 @@
    "refs": [
     "MAIN.MES:1b97"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00633",
@@ -7642,7 +7642,7 @@
    "refs": [
     "MAIN.MES:1bc9"
    ],
-   "max_cells": 58
+   "max_cells": 24
   },
   {
    "id": "m00634",

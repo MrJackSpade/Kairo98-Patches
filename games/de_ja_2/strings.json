@@ -294336,7 +294336,7 @@
    "refs": [
     "083.MES:014e"
    ],
-   "max_cells": 70,
+   "max_cells": 73,
    "note": "{X22}: a guide's name (083.MES's subroutine, its own text a string of its own) (the script's subroutine 22)"
   },
   {
@@ -294347,7 +294347,7 @@
    "refs": [
     "083.MES:0170"
    ],
-   "max_cells": 70
+   "max_cells": 73
   },
   {
    "id": "m25493",

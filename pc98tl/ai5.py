@@ -295,7 +295,8 @@ FONT = 21                       # line height | character width << 8
 ANK = True                      # the engine draws half-width strings (06 ... 06)
 DICT = 0x80                     # the first dictionary character
 # the text window in force where a script sets none (game.json "default_window": [left, top,
-# right, bottom], set by a script the game runs before, such as Valentine Kiss's DEFMAIN.MES)
+# right, bottom] and, where it is not 16, the line height; set by a script the game runs before,
+# such as Valentine Kiss's DEFMAIN.MES)
 START_WINDOW = None
 KANJI = False                   # C0h-CFh xx is a two-byte character (lead E0h-EFh) too
 
@@ -367,8 +368,7 @@ def subroutines(d, toks):
     subroutines a script defines (12 n, the block after it): their pokes,
     each with the (variable, value) its "if variable = value" block asks
     for, or None.  A definition inside another's body is not run by the
-    outer one, only put in force (see installs): with INSTALLS its pokes
-    are its own."""
+    outer one, only put in force (see installs): its pokes are its own."""
     subs, bodies = {}, []
     for n, (kind, s, e, extra) in enumerate(toks):
         if kind == "op" and extra == 0x12 and n + 1 < len(toks) and toks[n + 1][0] == "struct":
@@ -388,7 +388,7 @@ def subroutines(d, toks):
             subs[_number(d, s + 1)] = [
                 (next((c for a, b, c in conds if a <= t[1] < b), None), t[3])
                 for t in toks if t[0] == "poke" and start <= t[1] < end
-                and not (INSTALLS and any(a <= t[1] < b for a, b in _inner(d, toks, n, end)))]
+                and not any(a <= t[1] < b for a, b in _inner(d, toks, n, end))]
     return subs, bodies
 
 
@@ -418,9 +418,6 @@ def installs(d, toks):
     return out
 
 
-# game.json "installs": a subroutine's body that defines others only puts them in force when it is
-# called (else their window pokes count as the outer one's, as the other games' builds have them)
-INSTALLS = False
 # subroutines the start script defines, in force in the scripts loaded after it ({number: pokes})
 SHARED = {}
 # the start script's subroutines that define others ({number: {number: pokes}}, see installs)
@@ -445,9 +442,9 @@ def windows(d, toks):
     narrowest of them."""
     own, bodies = subroutines(d, toks)
     subs = {**SHARED, **own}
-    sets = {**SHARED_INSTALLS, **installs(d, toks)} if INSTALLS else {}
+    sets = {**SHARED_INSTALLS, **installs(d, toks)}
     state = {k: None for k in WINDOW + (FONT,)}
-    state.update(zip(WINDOW, START_WINDOW or ()))
+    state.update(zip(WINDOW + (FONT,), START_WINDOW or ()))
     saved, body_end = None, None
     assigned = {}
     out = {}
@@ -613,9 +610,8 @@ INSERTS = {}
 
 
 def set_calls(cfg):
-    global NO_PAGES, INSTALLS, GRID_ROW
+    global NO_PAGES
     NO_PAGES = bool(cfg.get("no_pages"))
-    INSTALLS, GRID_ROW = bool(cfg.get("installs")), cfg.get("grid_row", 0)
     CALLS.clear()
     INSERTS.clear()
     LABEL_WINDOWS.clear()
@@ -823,7 +819,7 @@ def item_bytes(text, calls, dic):
     return out
 
 
-GRID_ROW = 0            # characters in the shortest row of a name entry's grid (game.json "grid_row")
+GRID_ROW = 16           # characters in the shortest row of a name entry's grid
 
 
 def is_grid(jp):
@@ -910,6 +906,10 @@ def rebuild(d, values, warn, ids, name):
             st = {"line": 0, "col": 0}
         elif kind == "op" and d[s] in INSERTS:
             st["col"] += INSERTS[d[s]]
+        elif kind == "op" and extra == 0x13 and n + 1 in by_start and call_number(d, toks[n]) in CALLS:
+            # (a name printed right before a message, outside it: it takes the line's first cells)
+            cells, page = CALLS[call_number(d, toks[n])]
+            st = {"line": 0, "col": 0} if page else {**st, "col": st["col"] + cells}
         if n in by_start:
             j, ukind = by_start[n]
             left, top, right, bottom, h = _win(win[n])
