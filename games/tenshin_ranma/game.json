@@ -5,6 +5,7 @@
  "encoding": "ai5",
  "version": "ai5",
  "game_dir": "TEN",
+ "resident": "START.MES",
  "calls": {
   "0": {
    "cells": 0,

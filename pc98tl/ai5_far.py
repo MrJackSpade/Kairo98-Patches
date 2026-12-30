@@ -14,6 +14,14 @@ goes into a segment of its own:
   English segment (a scene's at 0, each library's at a place of its own), and the half-width string
   statement draws 06 7Fh's letters from there; the memory the program asks for grows by 64 KB for the
   segment.
+
+Doukyuusei's earlier AI5.EXE (game.json "far", "resident") has no library and no 2Ah: START.MES,
+loaded at 0, stays there and moves the load address (DS:E31Ah, the size of the file read last, into
+DS:E31Ch) to its own end, and every scene is loaded after it, up to the variables at E000h.  A scene
+is kept short the same way, START.MES's English after the scenes' in the segment.  Its scripts are loose
+files on a disk without room for as many again: a script's English follows it in its own file, then
+"ENG" 1Ah and the script's size; the loader's read takes the script to its place (its size to DS:E31Ah)
+and the English to the segment.
 """
 import difflib
 import re
@@ -110,6 +118,16 @@ def remap(d, own, libs):
 # call advance / call after / jmp (loop)
 ANK_SIG = re.compile(rb"\x46\xac\x3c\x06\x75\x03\xe9(..)\x8b\x1e(..)\x8b\x16(..)\xe8(..)\x56\x8a\x0e(..)\xe8(..)"
                      rb"\x5e\x8b\x0e(..)\xe8(..)\xe8(..)\xeb.", re.S)
+# the same in Doukyuusei's (0459h): inc si / mov al, [si] / inc si / cmp al, 6 / je; its draw has no colour
+# and one call after
+ANK_SIG_1 = re.compile(rb"\x46\x8a\x04\x46\x3c\x06\x74\x1c\x8b\x1e(..)\x8b\x16(..)\xe8(..)\x56\xe8(..)"
+                       rb"\x5e\x8b\x0e(..)\xe8(..)\xe8(..)\xeb.\xe9(..)", re.S)
+# its loader (3DE6h): call (the name's copy) / cmp byte ptr [..], FFh / jne / jmp / push ds / push es / push bx
+LOAD_SIG_1 = re.compile(rb"\xe8..\x80\x3e..\xff\x75\x03\xe9..\x1e\x06\x53\x8c\xd8\x2e\xa3(..)", re.S)
+# its read of the whole file (one for each of the disk and floppy ways): pop dx / pop ds / mov ah, 3Fh / int 21h
+READ_SIG_1 = re.compile(rb"\x5a\x1f\xb4\x3f\xcd\x21", re.S)
+ENG_MARK = b"ENG\x1a"
+SIZE_SIG_1 = re.compile(rb"\xb0\x02\xb4\x42\xcd\x21\xa3(..)\x50", re.S)
 # the loader (4B3Dh): test byte [flags], 2 / jne / call / jae / jmp error / ret
 LOAD_SIG = re.compile(rb"\xf6\x06(..)\x02\x75\x09\xe8..\x73\x03\xe9..\xc3", re.S)
 ROOM = 0x18
@@ -174,19 +192,20 @@ dr:
     mov dx, word ptr [{y}]
     CALLN {pos}
     push si
-    mov cl, byte ptr [{colour}]
+{colour}
     CALLN {draw}
     pop si
     mov cx, word ptr [{width}]
     CALLN {advance}
-    CALLN {after2}
+{after2}
     .byte 0xc3
 
 region:
 {regions}
     mov bx, 0
     .byte 0xc3
-
+"""
+LOAD = """
 load:
     push bx
     push es
@@ -251,6 +270,67 @@ tramp:
     test byte ptr [{flags}], 2
     JMPN {loadback}
 """
+# (bx the file, cx its size, ds:dx where it goes; the carry as the read's)
+LOAD_1 = """
+load:
+    push es
+    cmp cx, 6
+    jb d9
+    push cx
+    push dx
+    push ds
+    mov cx, 0xffff
+    mov dx, 0xfffa
+    mov ax, 0x4202
+    int 0x21
+    push cs
+    pop ds
+    mov dx, {buf}
+    mov cx, 6
+    mov ah, 0x3f
+    int 0x21
+    pop ds
+    mov cx, 0
+    mov dx, 0
+    mov ax, 0x4200
+    int 0x21
+    pop dx
+    pop cx
+    cmp word ptr cs:[{buf}], 0x4e45
+    jne d9
+    cmp word ptr cs:[{buf} + 2], 0x1a47
+    jne d9
+    push cx
+    mov cx, word ptr cs:[{buf} + 4]
+    mov es, word ptr cs:[{dataseg}]
+    mov word ptr es:[{size}], cx
+    mov ah, 0x3f
+    int 0x21
+    pop cx
+    jb d8
+    sub cx, ax
+    sub cx, 6
+    push bx
+    mov bx, dx
+    CALLN region
+    mov dx, bx
+    pop bx
+    push ds
+    mov ax, cs
+    add ax, {delta}
+    mov ds, ax
+    mov ah, 0x3f
+    int 0x21
+    pop ds
+d8:
+    pop es
+    .byte 0xc3
+d9:
+    mov ah, 0x3f
+    int 0x21
+    pop es
+    .byte 0xc3
+"""
 REGION = """    cmp bx, {lo}
     jb r{k}
     cmp bx, {hi}
@@ -271,10 +351,15 @@ def patch_exe(packed, regions):
     img = bytearray(exe[hdr:])
     code_seg = struct.unpack_from("<H", exe, 0x16)[0]
     segs = sorted({struct.unpack_from("<H", img, f)[0] for f in fixups})
-    nxt = min(s for s in segs if s > code_seg)
+    # (the code segment is the program's last in Doukyuusei's: the helper goes to the end)
+    nxt = min((s for s in segs if s > code_seg), default=(len(img) + 15) // 16)
     split = nxt * 16
+    img += bytes(max(0, split - len(img)))
     seg = bytearray(img[code_seg * 16:split])
     am, lm = list(ANK_SIG.finditer(seg)), list(LOAD_SIG.finditer(seg))
+    first = not am and bool(ANK_SIG_1.search(seg))
+    if first:
+        am, lm = list(ANK_SIG_1.finditer(seg)), list(LOAD_SIG_1.finditer(seg))
     if len(am) != 1 or len(lm) != 1:
         raise SystemExit("AI5.EXE: the half-width string or the loader is found %d / %d times, not once" % (
             len(am), len(lm)))
@@ -289,22 +374,40 @@ def patch_exe(packed, regions):
     minalloc = struct.unpack_from("<H", exe, 0x0A)[0]
     delta = image_paras + minalloc - code_seg
     regs = "\n".join(REGION.format(k=k, lo=hex(lo), hi=hex(hi), base=hex(base)) for k, (lo, hi, base) in enumerate(regions))
-    src = HELPER.format(after=hex(end), fptr=hex(fptr), delta=hex(delta),
-                        x=u(am[0].group(2)), y=u(am[0].group(3)), pos=rel(a0 + 0x14, am[0].group(4)),
-                        colour=u(am[0].group(5)), draw=rel(a0 + 0x1C, am[0].group(6)), width=u(am[0].group(7)),
-                        advance=rel(a0 + 0x24, am[0].group(8)), after2=rel(a0 + 0x27, am[0].group(9)),
-                        next=rel(a0 + 9, am[0].group(1)), regions=regs, flags=u(lm[0].group(1)),
-                        loadback=hex(l0 + 5))
+    m = am[0]
+    if first:
+        sizes = {g.group(1) for g in SIZE_SIG_1.finditer(seg)}
+        reads = [g.start() + 2 for g in READ_SIG_1.finditer(seg)]
+        if len(reads) != 2:
+            raise SystemExit("AI5.EXE: the loader's read is found %d times, not twice" % len(reads))
+        if len(sizes) != 1:
+            raise SystemExit("AI5.EXE: the loader's file size is kept in %d places, not one" % len(sizes))
+        at_of = lambda g: rel(m.end(g), m.group(g))
+        parts = dict(x=u(m.group(1)), y=u(m.group(2)), pos=at_of(3), colour="", draw=at_of(4), width=u(m.group(5)),
+                     advance=at_of(6), after2="    CALLN " + at_of(7), next=at_of(8),
+                     size=u(sizes.pop()), dataseg=u(lm[0].group(1)), buf=hex(fptr - 6))
+    else:
+        parts = dict(x=u(m.group(2)), y=u(m.group(3)), pos=rel(a0 + 0x14, m.group(4)),
+                     colour="    mov cl, byte ptr [%s]" % u(m.group(5)), draw=rel(a0 + 0x1C, m.group(6)),
+                     width=u(m.group(7)), advance=rel(a0 + 0x24, m.group(8)),
+                     after2="    CALLN " + rel(a0 + 0x27, m.group(9)), next=rel(a0 + 9, m.group(1)),
+                     flags=u(lm[0].group(1)), loadback=hex(l0 + 5))
+    src = (HELPER + (LOAD_1 if first else LOAD)).format(after=hex(end), fptr=hex(fptr), delta=hex(delta), regions=regs, **parts)
     code, labels = _asm16(src, at, ("ank", "load"))
-    if len(code) > ROOM * 16 - 2:
-        raise SystemExit("AI5.EXE: the helper is %d bytes, the room %d" % (len(code), ROOM * 16 - 2))
-    for s, n, lab in ((a0, 9, "ank"), (l0, 5, "load")):
+    if len(code) > ROOM * 16 - 8:
+        raise SystemExit("AI5.EXE: the helper is %d bytes, the room %d" % (len(code), ROOM * 16 - 8))
+    # (each site: its bytes, the helper's part, a jump there or a call)
+    sites = [(a0, 8 if first else 9, "ank", b"\xe9")]
+    sites += [(r, 4, "load", b"\xe8") for r in reads] if first else [(l0, 5, "load", b"\xe9")]
+    for s, n, lab, op in sites:
         if any(code_seg * 16 + s - 1 <= f < code_seg * 16 + s + n for f in fixups):
             raise SystemExit("AI5.EXE: a segment fixup falls in a patched range")
-        seg[s:s + n] = b"\xe9" + struct.pack("<H", (labels[lab] - (s + 3)) & 0xFFFF) + b"\x90" * (n - 3)
+        seg[s:s + n] = op + struct.pack("<H", (labels[lab] - (s + 3)) & 0xFFFF) + b"\x90" * (n - 3)
     img[code_seg * 16:split] = seg
     out = bytearray(_move_up(bytes(exe), hdr, img, fixups, rel_at, nxt, ROOM, code, "AI5.EXE", split))
     struct.pack_into("<H", out, 0x0A, minalloc + 0x1000)
+    if struct.unpack_from("<H", out, 0x0C)[0] < minalloc + 0x1000:
+        struct.pack_into("<H", out, 0x0C, minalloc + 0x1000)
     return bytes(out)
 
 
@@ -318,25 +421,28 @@ def libraries(store):
     return out
 
 
-def _build(d, values, warn, ids, name):
+def _build(d, values, warn, ids, name, moves=True):
+    """(the script, its English, where its statements went: only where moves, as calls to an address need it)."""
     if not values:
         return d, b"", {t[1]: t[1] for t in ai5.tokenize(d)}
     new = ai5.rebuild(d, values, warn, ids, name)
     script, blob = far_strings(new)
-    return script, blob, offset_map(d, script)
+    return script, blob, offset_map(d, script) if moves else {}
 
 
-def patch_scripts(store, by_ref, ids, warn, mode):
+def patch_scripts(store, by_ref, ids, warn, mode, resident=None):
     """Every script rebuilt with its English kept out of it (see the module's docstring); returns
     (scripts rebuilt, the libraries' English regions for patch_exe)."""
-    libs = libraries(store)
+    libs = {resident.upper(): 0} if resident else libraries(store)
     order = sorted(libs.values())
     slots = {base: (order[k + 1] if k + 1 < len(order) else ai5.SCRIPT_ROOM) - base for k, base in enumerate(order)}
+    # (without a 2Ah in any script nothing holds an address: no map of what moved)
+    moves = any(calls(store.read(path)) for _name, path in store.items)
     built = {}
     for name, path in store.items:
         d = store.read(path)
         values = {a: t for (f, a), t in by_ref.items() if f == name}
-        built[name] = [path, d, values, libs.get(name.split("/")[-1].upper())] + list(_build(d, values, warn, ids, name))
+        built[name] = [path, d, values, libs.get(name.split("/")[-1].upper())] + list(_build(d, values, warn, ids, name, moves))
     # (the English segment: each library's English after the scene's, the scene's room what is left)
     lib_eng = {}
     for path, d, values, base, script, blob, m in built.values():
@@ -348,6 +454,13 @@ def patch_scripts(store, by_ref, ids, warn, mode):
         if base in lib_eng:
             regions.append((base, base + slots[base], at))
             at += lib_eng[base]
+    scene = LIBRARY_START
+    if resident:
+        kept = [len(b[4]) for b in built.values() if b[3] is not None]
+        if len(kept) != 1:
+            raise SystemExit("%s, the script that stays in memory, is there %d times" % (resident, len(kept)))
+        regions = [(0, kept[0], regions[0][2])]
+        scene = ai5.SCRIPT_ROOM - kept[0]
     for name, b in built.items():
         path, d, values, base, script, blob, m = b
         if base is None and len(blob) + 1 > scene_room:
@@ -370,7 +483,7 @@ def patch_scripts(store, by_ref, ids, warn, mode):
                 if after == total:
                     raise SystemExit("%s: the English does not fit even with its filler cut" % name)
                 cut += total - after
-                script, blob, m = _build(d, values, [], ids, name)
+                script, blob, m = _build(d, values, [], ids, name, moves)
             warn.append("%s: the filler was cut by %d letters to fit the English segment" % (name, cut))
             b[4:7] = [script, blob, m]
     lib_maps = {b[3]: (len(b[1]), b[6]) for b in built.values() if b[3] is not None}
@@ -378,11 +491,13 @@ def patch_scripts(store, by_ref, ids, warn, mode):
     for name, (path, d, values, base, script, blob, m) in built.items():
         own = m if base is None else {base + k: base + v for k, v in m.items()}
         script = remap(script, own, lib_maps)
-        room = slots[base] if base is not None else LIBRARY_START
+        room = slots[base] if base is not None else scene
         if len(script) > room:
             raise SystemExit("%s: %d bytes, its room %d" % (name, len(script), room))
-        if script != d:
+        if script != d or blob:
             ai5.tokenize(script)
+            if not isinstance(path, tuple):
+                script += blob + b"\x06" + ENG_MARK + struct.pack("<H", len(script))
             store.write(path, script)
             done += 1
         if isinstance(path, tuple):

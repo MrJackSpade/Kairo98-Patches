@@ -285,7 +285,8 @@ ENGINES = {
 }
 LOOSE_END = False               # any byte not of an expression ends one (and is read with it)
 RAW_CALLS = {}                  # system calls whose argument is a number of bytes, not expressions
-FAR = False                     # the English kept out of the scripts (Isaku: pc98tl/ai5_far.py)
+FAR = False                     # the English kept out of the scripts (Isaku, game.json "far": pc98tl/ai5_far.py)
+MENU_CELLS = None               # game.json "menu_cells": the width of the slot the game's menu draws an item in
 NO_PAGES = False                # a script that never waits for a key gets no new page (game.json)
 CALLED = {}                     # {an address 2Ah calls: the window pokes of its routine} (Isaku)
 LIBRARIES = {}                  # {the address a library is loaded at: (its bytes, its tokens)} (Isaku)
@@ -302,12 +303,13 @@ KANJI = False                   # C0h-CFh xx is a two-byte character (lead E0h-E
 
 
 def set_engine(cfg):
-    global WINDOW, CURSOR, FONT, ANK, DICT, KANJI, START_WINDOW, LOOSE_END, RAW_CALLS, FAR
+    global WINDOW, CURSOR, FONT, ANK, DICT, KANJI, START_WINDOW, LOOSE_END, RAW_CALLS, FAR, MENU_CELLS
     e = ENGINES[cfg.get("version", "ai5")]
     START_WINDOW = cfg.get("default_window")
     WINDOW, CURSOR, FONT, ANK = e["window"], e["cursor"], e["font"], e["ank"]
     DICT, KANJI, LOOSE_END = e.get("dict", 0x80), e.get("kanji", False), e.get("loose", False)
-    RAW_CALLS, FAR = e.get("raw_calls", {}), e.get("far", False)
+    RAW_CALLS, FAR = e.get("raw_calls", {}), e.get("far", False) or bool(cfg.get("far"))
+    MENU_CELLS = cfg.get("menu_cells")
 
 
 def _two_byte(b):
@@ -844,6 +846,39 @@ def _kind(kind, w):
     return "label" if kind == "msg" and w[:4] in LABEL_WINDOWS else kind
 
 
+MENU_CALL = b"\x04\x13"         # the system call that runs a menu, its items' block after it
+
+
+def _sort_items(d, toks, us):
+    """(units, bare): where the game's menu is known (game.json "menu_cells"), a text that fills a
+    block is a menu item only in the block of a menu call; the others (the parts of an if) are
+    messages, their first tokens in bare."""
+    if MENU_CELLS is None:
+        return us, set()
+    opener, stack = {}, []
+    for n, t in enumerate(toks):
+        if t[0] == "struct":
+            if d[t[1]] == 1:
+                stack.append(n)
+            elif d[t[1]] == 0 and stack:
+                stack.pop()
+        opener[n] = stack[-1] if stack else 0
+    out, bare = [], set()
+    for k, j, kind, jp in us:
+        if kind == "item":
+            o = opener[k]
+            if not (o and d[toks[o - 1][1]:toks[o - 1][2]] == MENU_CALL):
+                kind = "msg"
+                bare.add(k)
+        out.append((k, j, kind, jp))
+    return out, bare
+
+
+def _item_room(toks, k, j, d):
+    """The cells a menu item has: its menu's slot where that is known, else the Japanese item's."""
+    return MENU_CELLS or _cells_jp(toks, k, j, d)
+
+
 def _win(w):
     return tuple(DEFAULT_WINDOW[k] if v is None else v for k, v in enumerate(w))
 
@@ -882,6 +917,13 @@ def _links(d, toks, us, values):
     return out
 
 
+def _apart(d, toks, j, w):
+    """An empty string where text whose last command sets the width stands right before a 02 (a menu's
+    next item, an if's next part): the engine would take the 02 for one more value of the command."""
+    ends = w.out.endswith(w.full_poke)
+    return b"\x06\x06" if ends and j < len(toks) and toks[j][0] == "struct" and d[toks[j][1]] == 2 else b""
+
+
 def rebuild(d, values, warn, ids, name):
     """The script with the English in values ({offset of a unit's first
     character: text}) written over its units."""
@@ -890,6 +932,7 @@ def rebuild(d, values, warn, ids, name):
     if not any(toks[k][1] in values for k, _j, _kind, _jp in us):
         return d
     win = windows(d, toks)
+    us, bare = _sort_items(d, toks, us)
     us = [(k, j, _kind(kind, win[k]), jp) for k, j, kind, jp in us]
     dic = _dict(d)
     # (game.json "no_pages": a script that never waits for a key (no 11) gets no new page)
@@ -897,6 +940,8 @@ def rebuild(d, values, warn, ids, name):
     by_start = {k: (j, kind) for k, j, kind, _jp in us}
     linked = _links(d, toks, us, values)
     carry = False
+    # (the parts of an if, one of which is drawn: each starts where the text before the if ended)
+    part_end, part_start, part_last = None, None, None
     out = bytearray(d[:toks[0][1]])
     st = {"line": 0, "col": 0}
     n = 0
@@ -916,9 +961,14 @@ def rebuild(d, values, warn, ids, name):
             width = max(8, right - left - 1)
             lines = _lines(top, bottom, h or 16)
             calls = {call_number(d, t): d[t[1]:t[2]] for t in toks[n:j] if t[0] == "op"}
+            if n in bare:
+                if part_end is None or not all(t[0] == "struct" or t[0] == "op" and t[3] == 0x0F
+                                               for t in toks[part_end:n]):
+                    part_start, part_last = dict(st), dict(st)
+                st = dict(part_start)
             if s in values:
                 ps = pieces(values[s], calls, dic)
-                if ukind == "item":
+                if ukind == "item" and MENU_CELLS is None:
                     # (a menu draws its items' characters itself: full-width letters, within the
                     # Japanese item's width)
                     room = _cells_jp(toks, n, j, d)
@@ -931,13 +981,15 @@ def rebuild(d, values, warn, ids, name):
                     out += b"".join(b)
                     n = j
                     continue
-                if ukind == "label":
-                    # (one line in the Japanese label's slot: half-width letters, as many as its cells)
-                    room = _cells_jp(toks, n, j, d)
+                if ukind in ("label", "item"):
+                    # (one line in the Japanese label's slot, or the menu's: half-width letters, as many
+                    # as its cells)
+                    room = _item_room(toks, n, j, d) if ukind == "item" else _cells_jp(toks, n, j, d)
                     ps = [p for p in ps if p[0] != "nl"]
                     used = sum(c for _k, _v, c in ps)
                     if used > room:
-                        warn.append("%s: %d cells, the label has %d" % (ids.get((name, s), hex(s)), used, room))
+                        warn.append("%s: %d cells, the %s has %d" % (
+                            ids.get((name, s), hex(s)), used, "menu item" if ukind == "item" else "label", room))
                         keep, total = [], 0
                         for p in ps:
                             if p[0] == "word" and total + p[2] > room:
@@ -949,7 +1001,7 @@ def rebuild(d, values, warn, ids, name):
                         ps = keep
                     w = Writer(dic, room, 1, {"line": 0, "col": 0}, h or 16)
                     w.text(ps)
-                    out += w.finish()
+                    out += w.finish() + _apart(d, toks, j, w)
                     n = j
                     continue
                 prev = toks[n - 1] if n else None
@@ -960,8 +1012,11 @@ def rebuild(d, values, warn, ids, name):
                 if w.cut:
                     warn.append("%s: more lines than its window has (%d), cut to them" % (
                         ids.get((name, s), hex(s)), lines))
-                out += w.finish()
+                out += w.finish() + _apart(d, toks, j, w)
                 carry = n in linked and w.half
+                if n in bare:
+                    part_end = j
+                    part_last = st = max(part_last, dict(st), key=lambda p: (p["line"], p["col"]))
                 n = j
                 continue
             # (Japanese kept: the window's cursor moves on as it would)
@@ -1150,12 +1205,13 @@ def script_strings(vol, cfg, cfg2):
         d = store.read(path)
         toks = tokenize(d)
         win = windows(d, toks)
-        for k, j, kind, jp in units(d, toks):
+        for k, j, kind, jp in _sort_items(d, toks, units(d, toks))[0]:
             if not jp.strip("　 \n") or is_grid(jp):
                 continue
             left, top, right, bottom, h = _win(win[k])
             kind = _kind(kind, win[k])
-            cellsn = _cells_jp(toks, k, j, d) if kind in ("item", "label") else max(8, right - left - 1)
+            cellsn = (_item_room(toks, k, j, d) if kind == "item" else _cells_jp(toks, k, j, d) if kind == "label"
+                      else max(8, right - left - 1))
             used = sorted({int(x) for x in re.findall(r"\{X(\d+)\}", jp)})
             note = "; ".join("{X%d}: %s (the script's subroutine %d)" % (x, notes.get(x) or "a subroutine call", x)
                              for x in used)
@@ -1198,8 +1254,10 @@ def run_extract(here, src):
     out = os.path.join(here, "strings.json")
     if os.path.exists(out):     # keep translations
         old = {(e["kind"], e["jp"]): e for e in json.load(open(out, encoding="utf-8"))["strings"]}
+        # (a text whose kind is told apart better now keeps its English)
+        moved = {jp: e for (_kind, jp), e in old.items() if e.get("en")}
         for e in strings:
-            prev = old.get((e["kind"], e["jp"]))
+            prev = old.get((e["kind"], e["jp"])) or moved.get(e["jp"])
             if prev and prev.get("en"):
                 e["en"] = prev["en"]
     doc = {"game": cfg["title"], "source_image_sha256": sha256(src), "strings": strings}
@@ -1243,17 +1301,23 @@ def patch_scripts(vol, cfg, cfg2, by_ref, ids, warn, mode):
     done = 0
     store = Scripts(vol, cfg2)
     set_shared(store)
-    if FAR:
-        # (Isaku: the English in a segment of its own, pc98tl/ai5_far.py)
+    if FAR and by_ref:
+        # (the English in a segment of its own, pc98tl/ai5_far.py)
         from . import ai5_far
-        done, regions = ai5_far.patch_scripts(store, by_ref, ids, warn, mode)
+        done, regions = ai5_far.patch_scripts(store, by_ref, ids, warn, mode, cfg.get("resident"))
         exe_path = cfg2["game_dir"] + "/" + cfg.get("program", "AI5.EXE")
         vol.write(exe_path, ai5_far.patch_exe(vol.read(exe_path), regions))
-    for name, path in ([] if FAR else store.items):
+    # (a script that stays in memory, the others loaded after its end (game.json "resident"): the
+    # room is what it leaves)
+    items, resident, kept = [] if FAR else list(store.items), cfg.get("resident"), 0
+    items.sort(key=lambda i: i[0] != resident)
+    if resident and items and items[0][0] != resident:
+        raise SystemExit("%s, the script that stays in memory, is not among the game's" % resident)
+    for name, path in items:
         d = store.read(path)
         values = {a: t for (f, a), t in by_ref.items() if f == name}
         new = rebuild(d, values, warn, ids, name)
-        room = cfg.get("script_room", SCRIPT_ROOM)
+        room = cfg.get("script_room", SCRIPT_ROOM) - kept
         if len(new) > room and mode != "pseudo":
             raise SystemExit("%s: %d bytes, the script buffer holds %d; shorten these strings: %s" % (
                 name, len(new), room, ", ".join(sorted({ids[(name, a)] for a in values}))))
@@ -1277,6 +1341,8 @@ def patch_scripts(vol, cfg, cfg2, by_ref, ids, warn, mode):
             new = rebuild(d, values, [], ids, name)
         if cut:
             warn.append("%s: the filler was cut by %d letters to fit the script buffer" % (name, cut))
+        if name == resident:
+            kept = len(new)
         if new != d:
             tokenize(new)
             store.write(path, new)

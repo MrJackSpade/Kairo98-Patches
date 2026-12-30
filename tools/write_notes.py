@@ -895,6 +895,14 @@ def ai5_notes(name, cfg, doc, adult, clear, tests, extra):
              "string statement draws a reference's letters from there.  English is written as the engine's "
              "half-width strings, between commands that set the character width to one column and back "
              "to two." if cfg.get("version") == "isaku" else
+             "* `%s`, the start script, stays in memory and every scene is loaded after it, so the English "
+             "is kept out of the scripts (`pc98tl/ai5_far.py`): a rebuilt script's half-width strings become "
+             "references (06 7Fh, an offset, 06) into its English, which follows the script in its own file.  "
+             "`AI5.EXE` is unpacked (EXEPACK) and given a helper: reading a script puts its English into a "
+             "64 KB segment of its own (the memory the program asks for grows by it), and the half-width "
+             "string statement draws a reference's letters from there.  English is written between commands "
+             "that set the character width to one column and back to two." % cfg["resident"]
+             if cfg.get("far") else
              "* English is written as the engine's half-width strings (06 ... 06), between commands that "
              "set the character width to one column and back to two; the program is not changed."
              if cfg.get("version", "ai5") != "ai4" else
@@ -907,6 +915,8 @@ def ai5_notes(name, cfg, doc, adult, clear, tests, extra):
             "would run past the window's bottom." + (
                 "  A script that never waits for a key (the opening, timed to its music) gets no new "
                 "page: its English is cut to its window's lines (reported)." if cfg.get("no_pages") else ""),
+            "* Menu items are drawn by the game's menu script, each in a slot of the same width: their English "
+            "is written half-width, up to the slot's width whatever the Japanese item's." if cfg.get("menu_cells") else
             "* Menu items are drawn by the menu itself, which takes characters only: their English is "
             "written in full-width letters.",
             "", "## Script", "",
@@ -925,13 +935,20 @@ def ai5_notes(name, cfg, doc, adult, clear, tests, extra):
             ("* A scene's English (its `.ENG`) may take what the English segment leaves after the "
              "libraries' (about 64 KB); a build past it is refused and names the script and its strings.  "
              "The scripts themselves only shrink." if cfg.get("version") == "isaku" else
+             "* A script's English may take about 63 KB, and the script without it what `%s` leaves of 57344 "
+             "bytes (about 48,500): full filler, 2.5 times the Japanese, fits in every script.  A build past "
+             "either is refused and names the script." % cfg["resident"] if cfg.get("far") else
              "* A script runs where it is loaded, at DS:0000 before the engine's variables at DS:%04Xh: "
              "a script with its English may take %d bytes.  Each English letter is one byte; a message "
             "takes up to twenty bytes more for the commands around it (two where messages follow one "
             "another), and a full-width character or a name call in it about twenty more.  A build "
             "whose script outgrows its buffer is "
             "refused and names the script and its strings." % (cfg.get("script_room", 0xE000),
-                                                              cfg.get("script_room", 0xE000))),
+                                                              cfg.get("script_room", 0xE000)) + (
+                "  `%s` stays in memory and the others are loaded after it: their room is what it leaves."
+                % cfg["resident"] if cfg.get("resident") else "")),
+            "* Menu items (`i` ids): `max_cells` half-width letters, the width of the menu's slot.  Longer ones "
+            "are cut and reported." if cfg.get("menu_cells") else
             "* Menu items (`i` ids): `max_cells` is the Japanese item's width in cells; the English is "
             "written full-width, so it holds half as many letters.  Longer ones are cut and reported.",
             "* Labels (`l` ids: text the script puts in a slot of its own, such as the name entry's "

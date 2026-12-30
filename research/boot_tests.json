@@ -4589,7 +4589,7 @@
  "doukyuusei": [
   [
    "The floppies laid out on the hard disk; the set-up menus (monitor, machine) and the start menu",
-   "OK: boots; the menus' items as full-width filler"
+   "OK: boots; the menus' items as half-width filler, 14 letters in the menu's slot"
   ],
   [
    "Name entry",
@@ -4604,11 +4604,15 @@
    "OK: speakers' brackets and colours kept, filler wrapped and paged"
   ],
   [
-   "Scripts over the 57344-byte buffer with full filler (Y15, MADCIN, REIBAI, TIM_IN)",
-   "the --pseudo build cuts their filler to fit (reported per script); a real build over it is refused"
+   "The town map (TOWN1, the largest script; reached by a test image whose opening leads straight to it), a house entered from it and left",
+   "OK, the same as the Japanese build beside it. Before 2026-12-30 a long translation froze here: the scripts were let grow to 57344 bytes, the room without START.MES, and ran over the engine's variables"
   ],
   [
-   "The town map, the action captions (見る・調べる, はなす and the others)",
+   "The scripts with the most English, full filler (TIM_IN, Y15 up to the staff roll, MADCIN; reached the same way)",
+   "OK: scenes, choices and filler text shown, none cut to fit"
+  ],
+  [
+   "The action captions (見る・調べる, はなす and the others)",
    "not yet seen"
   ]
  ]

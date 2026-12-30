@@ -5,6 +5,9 @@
  "encoding": "ai5",
  "version": "ai5",
  "game_dir": "NANPA",
+ "resident": "START.MES",
+ "far": true,
+ "menu_cells": 14,
  "default_window": [
   15,
   322,
